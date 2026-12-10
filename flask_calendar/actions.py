@@ -1,6 +1,6 @@
 import re
 from datetime import date, timedelta
-from typing import List, Optional, Tuple, cast  # noqa: F401
+from typing import Any, Dict, List, Optional, Tuple, cast  # noqa: F401
 
 from flask import abort, current_app, g, jsonify, make_response, redirect, render_template, request
 from werkzeug.wrappers import Response
@@ -53,7 +53,7 @@ def do_login_action() -> Response:
         add_session(session_id, username)
         response = make_response(redirect("/"))
 
-        cookie_kwargs = {
+        cookie_kwargs: Dict[str, Any] = {
             "key": constants.SESSION_ID,
             "value": session_id,
             # 1 month

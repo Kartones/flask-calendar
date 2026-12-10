@@ -158,9 +158,16 @@ make test
 make coverage
 ```
 
+- Run the [ty](https://github.com/astral-sh/ty) type checker:
+```bash
+make typecheck
+```
+
+The type checker also runs as part of `make test`.
+
 ### Contributing / Pull Requests
 
-Please ensure you've setup pre-commit (it's [installed](https://pre-commit.com/#installation), then run `pre-commit install` on the repository) so that flake8 and other linters run before pushing the code.
+Please ensure you've setup pre-commit (it's [installed](https://pre-commit.com/#installation), then run `pre-commit install` on the repository) so that flake8, ty (through `make typecheck`, which needs Docker) and other linters run before pushing the code.
 This project uses [black](https://github.com/psf/black) and [isort](https://github.com/timothycrosley/isort) so it might auto-format your files and modify them. Just check them and add to the commit (should only be text formatting and import ordering related).
 
 ## Virtualenv Environment

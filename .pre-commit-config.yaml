@@ -20,3 +20,12 @@ repos:
     rev: 25.12.0
     hooks:
     - id: black
+
+-   repo: local
+    hooks:
+    -   id: make-typecheck
+        name: make typecheck
+        entry: make typecheck
+        language: system
+        types: [python]
+        pass_filenames: false
