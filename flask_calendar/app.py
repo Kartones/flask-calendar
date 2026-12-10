@@ -2,7 +2,7 @@
 
 import locale
 import os
-from typing import Dict, Optional
+from typing import Any, Dict, Optional, cast
 
 from flask import Flask, Response, send_from_directory
 
@@ -94,8 +94,9 @@ def create_app(config_overrides: Optional[Dict] = None) -> Flask:
     )
 
     app.jinja_env.filters["task_details_for_markup"] = task_details_for_markup
-    app.jinja_env.globals["LINE_BREAK_MARKER"] = LINE_BREAK_MARKER
-    app.jinja_env.globals["NEWLINE"] = NEWLINE
+    jinja_globals = cast(Dict[str, Any], app.jinja_env.globals)
+    jinja_globals["LINE_BREAK_MARKER"] = LINE_BREAK_MARKER
+    jinja_globals["NEWLINE"] = NEWLINE
 
     return app
 

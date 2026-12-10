@@ -1,4 +1,4 @@
-.PHONY: default deps base build stop shell test coverage run
+.PHONY: default deps base build stop shell test typecheck coverage run
 
 export SERVICE_NAME := flask-calendar
 
@@ -45,6 +45,9 @@ shell: build
 test: build
 	set -o pipefail; \
 	$(COMPOSE_CMD) pytest -s
+
+typecheck: build
+	$(COMPOSE_CMD) ty check flask_calendar test
 
 # opening html file currently only works on Linux
 coverage: build
