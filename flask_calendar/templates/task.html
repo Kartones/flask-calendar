@@ -23,7 +23,7 @@
     {% endif %}
     <div id="task-details-form" class="task-details-form">
 
-        <label for="text">Title</label>
+        <label for="title">Title</label>
         <input type="text" autocomplete="off" tabindex="0" placeholder="Title" value="{{ task.get("title", "") }}"
             id="title" name="title" minlength="2" required />
         <br/>
@@ -198,6 +198,10 @@
     const currentRepetitionValue = {{ task.get("repetition_value", 0) }};
     const repetitionType = "{{ task.get("repetition_type", "") }}";
     const repetitionSubtype = "{{ task.get("repetition_subtype", "") }}";
+
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.getElementById("title").focus();
+    }
 
     if (editing === true) {
         document.getElementById("repetition_value").value = currentRepetitionValue;
