@@ -5,7 +5,7 @@ services:
         uid: ${UID}
         gid: ${GID}
       context: ../..
-      dockerfile: build/dev/Dockerfile
+      dockerfile: docker/dev/Dockerfile
     image: flask-calendar:dev
     volumes:
       - ../..:/code

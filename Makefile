@@ -12,7 +12,7 @@ SHELL := $(shell which bash)
 DOCKER := $(shell command -v docker)
 COMPOSE := $(shell command -v docker) compose
 
-COMPOSE_ENV := $(COMPOSE) -f build/$(BUILD_ENV)/docker-compose.yml
+COMPOSE_ENV := $(COMPOSE) -f docker/$(BUILD_ENV)/docker-compose.yml
 COMPOSE_CMD := $(COMPOSE_ENV) run --rm $(SERVICE_NAME)
 
 export GID := $(shell id -g)
@@ -30,7 +30,7 @@ endif
 	@touch $(HISTORY_FILE)
 
 base: deps
-	$(COMPOSE) -f build/base/docker-compose.yml build
+	$(COMPOSE) -f docker/base/docker-compose.yml build
 
 build: base
 	$(COMPOSE_ENV) build
